@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SGCF - Marcas de productos</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2rem; background: #f5f6fa; color: #2d3436; }
+        h1 { margin-bottom: .25rem; }
+        p.sub { margin-top: 0; color: #636e72; }
+        table { border-collapse: collapse; width: 100%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+        th, td { padding: .6rem .8rem; border-bottom: 1px solid #dfe6e9; text-align: left; font-size: .92rem; }
+        th { background: #2d3436; color: #fff; }
+        tr:hover td { background: #f1f2f6; }
+        .ok  { color: #00794a; font-weight: bold; }
+        .off { color: #c0392b; font-weight: bold; }
+        .vacio { padding: 1rem; background: #fff3cd; border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <h1>Sistema de Gestión Comercial y Facturación</h1>
+    <p class="sub">Recurso: Marcas de productos &mdash; Total: <strong th:text="${#lists.size(marcas)}">0</strong></p>
+
+    <div class="vacio" th:if="${#lists.isEmpty(marcas)}">No hay marcas registradas.</div>
+
+    <table th:unless="${#lists.isEmpty(marcas)}">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>País de origen</th>
+            <th>Categoría</th>
+            <th>Descripción</th>
+            <th>Sitio web</th>
+            <th>Fecha de registro</th>
+            <th>Estado</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="m : ${marcas}">
+            <td th:text="${m.id}">1</td>
+            <td th:text="${m.nombre}">Nombre</td>
+            <td th:text="${m.paisOrigen}">País</td>
+            <td th:text="${m.categoria}">Categoría</td>
+            <td th:text="${m.descripcion}">Descripción</td>
+            <td th:text="${m.sitioWeb}">https://</td>
+            <td th:text="${m.fechaRegistro}">2024-01-01</td>
+            <td>
+                <span th:if="${m.activa}" class="ok">Activa</span>
+                <span th:unless="${m.activa}" class="off">Inactiva</span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</body>
+</html>
